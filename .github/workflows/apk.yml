@@ -24,6 +24,11 @@ jobs:
       - name: Criar Android
         working-directory: MANU-OFFROAD-github
         run: npx cap add android && npx cap sync android
+      - name: Definir versao 1.1
+        working-directory: MANU-OFFROAD-github/android
+        run: |
+          sed -i 's/versionCode .*/versionCode 2/; s/versionName .*/versionName "1.1"/' app/build.gradle
+          grep -q 'versionName "1.1"' app/build.gradle
       - name: Colocar o icone
         working-directory: MANU-OFFROAD-github
         run: |
@@ -44,7 +49,10 @@ jobs:
       - name: Compilar APK
         working-directory: MANU-OFFROAD-github/android
         run: ./gradlew assembleDebug
+      - name: Renomear APK
+        working-directory: MANU-OFFROAD-github/android/app/build/outputs/apk/debug
+        run: mv app-debug.apk MANU-OFFROAD-v1.1.apk
       - uses: actions/upload-artifact@v4
         with:
           name: MANU-OFFROAD-v1.1-apk
-          path: MANU-OFFROAD-github/android/app/build/outputs/apk/debug/app-debug.apk
+          path: MANU-OFFROAD-github/android/app/build/outputs/apk/debug/MANU-OFFROAD-v1.1.apk
