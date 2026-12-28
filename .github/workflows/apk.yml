@@ -46,5 +46,5 @@ jobs:
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MANU-OFFROAD-v1.0-apk
+          name: MANU-OFFROAD-v1.1-apk
           path: MANU-OFFROAD-github/android/app/build/outputs/apk/debug/app-debug.apk
